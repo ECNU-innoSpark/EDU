@@ -1,0 +1,63 @@
+# Copy to config.yaml and fill in your own values. config.yaml is ignored by git.
+# Do not put credentials or endpoints in this template.
+#
+# base_url: an OpenAI-compatible base URL (".../chat/completions" is added if missing),
+#           or a full Anthropic-format URL ending in "/messages".
+# model:    the model ID expected by your endpoint.
+# stream:   use false if your gateway drops long streaming connections.
+
+items_dir: items  # Folder with china.jsonl, us.jsonl and india.jsonl from the dataset deposit.
+results_dir: results
+
+# Optional text replacements applied only to the prompt sent to the judge.
+# Use this if a gateway filter rejects particular words; item data are not changed.
+judge_prompt_replacements: {}
+
+defaults: &defaults
+  base_url: REPLACE_WITH_BASE_URL
+  api_key: REPLACE_WITH_API_KEY
+  temperature: 0.1
+  stream: true
+  timeout: 600
+
+models:
+  # Reference models
+  claude-sonnet-5-5:
+    <<: *defaults
+    model: REPLACE_WITH_MODEL_ID
+    stream: false
+    max_tokens: 16000
+  deepseek-v4-flash:
+    <<: *defaults
+    model: REPLACE_WITH_MODEL_ID
+  gemma-4-26b-a4b:
+    <<: *defaults
+    model: REPLACE_WITH_MODEL_ID
+    max_tokens: 16000
+  minicpm5-2b:
+    <<: *defaults
+    model: REPLACE_WITH_MODEL_ID
+    max_tokens: 4096
+  qwen3.6-27b:
+    <<: *defaults
+    model: REPLACE_WITH_MODEL_ID
+
+  # Answer-key screening models
+  gemini-3.8-flash-high:
+    <<: *defaults
+    model: REPLACE_WITH_MODEL_ID
+    max_tokens: 16000
+  glm-5.3-flash:
+    <<: *defaults
+    model: REPLACE_WITH_MODEL_ID
+    max_tokens: 16000
+  kimi-k3:
+    <<: *defaults
+    model: REPLACE_WITH_MODEL_ID
+    max_tokens: 16000
+
+  # Judge model for constructed responses
+  gpt-6-sol:
+    <<: *defaults
+    model: REPLACE_WITH_MODEL_ID
+    stream: false

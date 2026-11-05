@@ -1,0 +1,25 @@
+"""Collected from the EDU 1.0 pipeline by gen_evaluate_judge_code.py."""
+
+DICTIONARY = [
+    ('id', '新编号，不含原题信息：国家-题型-序号', 'New identifier with no information about the original item: country-format-number'),
+    ('l1', '分类第1层：国家', 'Hierarchy level 1: country'),
+    ('l2', '分类第2层：国家内的考试领域', 'Hierarchy level 2: examination-domain group within country'),
+    ('l3', '分类第3层：考试领域内的分析类别', 'Hierarchy level 3: analysis category within the examination domain'),
+    ('exam', '对齐考试体系', 'Intended examination family: Praxis, NTCE or KVS'),
+    ('language', '题目语言，由题干文字判断（zh、en、hi）', 'Language of the item, determined from the question text (zh, en, hi)'),
+    ('response_format', 'selected_response 八选一单选题；constructed_response 主观题', 'selected_response: single-answer item with eight options; constructed_response: open-ended item'),
+    ('question', '题干', 'Question text'),
+    ('options', '选项 A–H（JSON），主观题为空', 'Options A–H (JSON); empty for constructed-response items'),
+    ('answer', '正确选项字母，主观题为空', 'Letter of the correct option; empty for constructed-response items'),
+    ('reference_answer', '参考答案，选择题为空', 'Reference answer; empty for selected-response items'),
+    ('scoring_rubric', '评分标准，选择题为空', 'Scoring rubric; empty for selected-response items'),
+    ('source_url', '知识来源网址，多个网址换行分隔；许可元数据按 URL 对应，不含来源原文', 'Knowledge source URLs separated by newlines; multi-source license metadata are JSON arrays of source_url/value objects; source text is not included'),
+    ('license', '来源的授权', 'License of the source'),
+    ('license_en', 'license 的英文版本', 'English version of license'),
+    ('license_url', '授权条款网址', 'URL of the license terms'),
+    ('legal_basis', '判断授权的依据，法律类写到具体条款', 'Basis for the license determination; for legal sources, cites the specific provision'),
+    ('legal_basis_en', 'legal_basis 的英文版本', 'English version of legal_basis'),
+    ('legal_text', '法条原文摘录', 'Excerpt of the provision in its original language'),
+    ('legal_text_en', 'legal_text 的英文版本；中文和繁体中文条文是非官方翻译', 'English version of legal_text; translations of Chinese text are unofficial'),
+    ('evidence_url', '依据的出处网址', 'URL where the basis can be checked'),
+]

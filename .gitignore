@@ -1,0 +1,9 @@
+# Local API settings: credentials and endpoints are never tracked.
+config.yaml
+.env
+results/
+release_build/
+items/
+__pycache__/
+*.pyc
+.DS_Store
